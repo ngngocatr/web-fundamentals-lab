@@ -17,13 +17,13 @@ require __DIR__ . '/header.php';
 <section class="page-heading">
     <p class="eyebrow">Week-2</p>
     <h1>Submission log</h1>
-    <p>Log lưu tool, owner trong flag, người submit và trạng thái kiểm tra owner. Không hiển thị nguyên flag.</p>
+    <p>Log lưu tool, người share flag, người submit và trạng thái kiểm tra owner. Không hiển thị nguyên flag.</p>
 </section>
 <section class="result-card">
     <?php if (!$submissions): ?>
         <p class="muted">Chưa có submission.</p>
     <?php else: ?>
-        <div class="table-scroll"><table><thead><tr><th>Thời gian</th><th>Người submit</th><th>Tool</th><th>Owner trong flag</th><th>Kết quả</th></tr></thead><tbody>
+        <div class="table-scroll"><table><thead><tr><th>Thời gian</th><th>Người submit</th><th>Tool</th><th>Người share flag</th><th>Kết quả</th></tr></thead><tbody>
         <?php foreach ($submissions as $submission): ?>
             <tr><td><?= h($submission['submitted_at']) ?></td><td><?= h($submission['submitted_by_username']) ?></td><td><?= h((string) $submission['flag_tool']) ?></td><td><?= h((string) $submission['flag_username']) ?></td><td><?= $submission['ownership_match'] ? 'Đúng owner' : 'Khác owner - lộ nha:)' ?></td></tr>
         <?php endforeach; ?>
