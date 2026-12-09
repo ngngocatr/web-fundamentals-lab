@@ -27,6 +27,19 @@ function db(): PDO
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         )'
     );
+    $database->exec(
+        'CREATE TABLE IF NOT EXISTS flag_submissions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            submitted_by_user_id INTEGER NOT NULL,
+            submitted_by_username TEXT NOT NULL,
+            flag_tool TEXT,
+            flag_username TEXT,
+            flag_value TEXT NOT NULL,
+            ownership_match INTEGER NOT NULL,
+            submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (submitted_by_user_id) REFERENCES users(id)
+        )'
+    );
 
     return $database;
 }
@@ -82,4 +95,26 @@ function request_headers_for_lab(): array
     }
 
     return $safe;
+}
+
+function decode_week2_flag(string $flag): ?array
+{
+    if (!preg_match('/^week2\{([A-Za-z0-9+\/]+)\}$/', $flag, $matches)) {
+        return null;
+    }
+
+    $encoded = $matches[1];
+    $first_pass = base64_decode(str_pad($encoded, (4 - strlen($encoded) % 4) % 4, '='), true);
+
+    if ($first_pass === false) {
+        return null;
+    }
+
+    $payload = base64_decode(str_pad($first_pass, (4 - strlen($first_pass) % 4) % 4, '='), true);
+
+    if ($payload === false || !preg_match('/^(Burp|curl)_([a-zA-Z0-9_]{3,30})_(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})$/', $payload, $parts)) {
+        return null;
+    }
+
+    return ['tool' => $parts[1], 'username' => $parts[2]];
 }

@@ -35,6 +35,8 @@ h2 { font-size: 19px; }
 .card, .form-card, .result-card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
 .card p { color: var(--muted); }
 .narrow { max-width: 460px; margin: 0 auto; }
+.submission-card { margin-top: 16px; }
+.hint { color: var(--danger); font-weight: bold; margin-bottom: 0; }
 form { display: grid; gap: 15px; }
 label { display: grid; gap: 6px; font-weight: bold; font-size: 14px; }
 input, select, textarea { width: 100%; border: 1px solid #bdbdbd; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; padding: 9px; }
@@ -52,6 +54,10 @@ dd { margin: 0; word-break: break-word; }
 .result-card h2 { display: flex; align-items: center; justify-content: space-between; }
 pre { overflow: auto; min-height: 90px; margin: 0; background: #f7f7f7; border: 1px solid var(--line); padding: 12px; white-space: pre-wrap; word-break: break-word; font: 13px/1.45 monospace; }
 code { background: #eeeeec; padding: 2px 4px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid var(--line); padding: 9px; text-align: left; }
+th { background: var(--soft); }
 ol { padding-left: 20px; }
 @media (max-width: 720px) {
     .header-inner { align-items: flex-start; flex-direction: column; padding: 15px 0; }
