@@ -99,8 +99,6 @@ function request_headers_for_lab(): array
 
     return $safe;
 }
-<<<<<<< HEAD
-
 function decode_week2_flag(string $flag): ?array
 {
     if (!preg_match('/^week2\{([A-Za-z0-9+\/]+)\}$/', $flag, $matches)) {
@@ -122,5 +120,3 @@ function decode_week2_flag(string $flag): ?array
 
     return ['tool' => $parts[1], 'username' => $parts[2]];
 }
-=======
->>>>>>> 552a87d (Initial web fundamentals lab)
