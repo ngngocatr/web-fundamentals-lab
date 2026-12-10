@@ -27,7 +27,6 @@ function db(): PDO
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
         )'
     );
-<<<<<<< HEAD
     $database->exec(
         'CREATE TABLE IF NOT EXISTS flag_submissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,8 +40,6 @@ function db(): PDO
             FOREIGN KEY (submitted_by_user_id) REFERENCES users(id)
         )'
     );
-=======
->>>>>>> 552a87d (Initial web fundamentals lab)
 
     return $database;
 }
